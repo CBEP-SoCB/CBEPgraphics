@@ -2,21 +2,22 @@
 % Please edit documentation in R/CBEPGraphics.R
 \name{cbep_colors}
 \alias{cbep_colors}
-\alias{cbep_colors2}
+\alias{cbep_colors_alt}
 \title{Default Colors for CBEP Graphics}
 \usage{
 cbep_colors()
 
-cbep_colors2()
+cbep_colors_alt()
 }
 \value{
-A vector containg six colors.
+A vector containing five colors.
 }
 \description{
-These functions define default colors for CBEP 2020 State of the Bay Graphics.
-Each defines a six color sequence useful for standardizing look and feel of
-CBEP graphics.  These are categorical, not continuous color sequences, so they
-are not well suited to depicting continuous values.
+These functions define default discrete color palettes for CBEP 2026 State of the Bay
+Graphics. Each defines a five color sequence useful for standardizing look
+and feel of CBEP graphics. Colors in the palettes are derived from CBEP's 
+updated branding standards.These are categorical, not continuous color
+sequences, so they are not well suited to depicting continuous values.
 }
 \details{
 \code{cbep_colors} returns colors so that adjacent colors contrast nicely.
@@ -25,9 +26,10 @@ are not well suited to depicting continuous values.
 }
 \section{Functions}{
 \itemize{
-\item \code{cbep_colors2}: Alternate sequence of CBEP colors, ordered from darkest to lightest.
-}}
+\item \code{cbep_colors_alt()}: Alternate sequence of CBEP colors for use against
+dark backgounds.
 
+}}
 \examples{
     cbep_colors()
     cbep_colors()[5]

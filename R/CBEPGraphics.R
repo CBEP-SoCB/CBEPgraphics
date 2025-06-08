@@ -18,10 +18,10 @@
 
 # Alter these values to change assignments of graphic features.
 
-FONT_FAMILY_NAME    <-  'Montserrat'
-FONT_PATTERN <- '[Mm]ontserrat'
-CBEP_COLORS  <-  c("#006d87", "#ffde6e", "#303030", "#c1ca38", "#328a9f", "#72aebd")
-CBEP_COLORS2 <-  c("#303030", "#006d87", "#328a9f", "#72aebd", "#c1ca38", "#ffde6e")
+FONT_FAMILY_NAME    <-  'Inter'
+FONT_PATTERN <- '[Ii]nter'
+CBEP_COLORS  <-  c("#0e3455", "#008975", "#e4c5b1", "#cb6100", "#7a5192")
+CBEP_COLORS_ALT <-  c("#e8f6fd", "#008975", "#e4c5b1", "#cb6100", "#7a5192")
 
 #----------------------
 ## Colors
@@ -29,32 +29,32 @@ CBEP_COLORS2 <-  c("#303030", "#006d87", "#328a9f", "#72aebd", "#c1ca38", "#ffde
 
 #' Default Colors for CBEP Graphics
 #'
-#' These functions define default colors for CBEP 2020 State of the Bay Graphics.
-#' Each defines a six color sequence useful for standardizing look and feel of
-#' CBEP graphics.  These are categorical, not continuous color sequences, so they
-#' are not well suited to depicting continuous values.
+#' These functions define default discrete color palettes for CBEP 2026 State of the Bay
+#' Graphics. Each defines a five color sequence useful for standardizing look
+#' and feel of CBEP graphics. Colors in the palettes are derived from CBEP's 
+#' updated branding standards.These are categorical, not continuous color
+#' sequences, so they are not well suited to depicting continuous values.
 #'
 #'  \code{cbep_colors} returns colors so that adjacent colors contrast nicely.
 #'
 #'  \code{cbep_colors2} returns colors from darkest to lightest.
 #.
-#' @return A vector containg six colors.
+#' @return A vector containing five colors.
 #' @examples
 #'     cbep_colors()
 #'     cbep_colors()[5]
 #'     
 #' @export
-
 cbep_colors <- function() {
   CBEP_COLORS
   }
 
-#' @describeIn cbep_colors Alternate sequence of CBEP colors, ordered from darkest to lightest.
+#' @describeIn cbep_colors Alternate sequence of CBEP colors for use against
+#' dark backgounds. 
 #' 
 #' @export
-
-cbep_colors2 <-  function() {
-  CBEP_COLORS2
+cbep_colors_alt <-  function() {
+  CBEP_COLORS_ALT
 }
 
 #---------------------
@@ -86,7 +86,7 @@ load_cbep_fonts <- function() {
   }
   #print("Loading fonts")
   suppressMessages(extrafont::loadfonts(device = "win"))
-  ggplot2::update_geom_defaults("text", list(family='Montserrat'))      # So similar to theme plotted characters
+  ggplot2::update_geom_defaults("text", list(family=FONT_FAMILY_NAME))      # So similar to theme plotted characters
 }
 
 #----------------------
@@ -98,24 +98,23 @@ load_cbep_fonts <- function() {
 #' A theme for use with ggplot2 graphics based on theme_tufte().
 #'
 #' The theme_cbep() graphic theme is a minimalist design based on theme_tufte()
-#' from the ggthemes package.  The principal change is that theme_cbep() uses
-#' the preferred CBEP font, currently Montserrat.  By default, it also increases
+#' from the `ggthemes` package.  The principal change is that theme_cbep() uses
+#' the preferred CBEP font, currently Inter. By default, it also increases
 #' the size of all text slightly.
 #'
-#'
-#' @param base_size Integer. Base font size for graphic text. Defaults to 16
-#'     point. Text components in ggplot2 graphics wil lbe scaled relative to
+#' @param base_size Integer. Base font size for graphic text. Defaults to 14
+#'     point. Text components in ggplot2 graphics will be scaled relative to
 #'     (and usually smaller than) this font size.
-#' @param base_family String.  Name of an available font family.  Defaults to
-#'     the preferred CBEP font, currently Montserrat.
-#' @param ... Other theme parameters, passed to theme_tufte().
+#' @param base_family String. Name of an available font family. Defaults to
+#'     the preferred CBEP font, currently Inter.
+#' @param ... Other theme parameters, passed to `theme_tufte()`.
 #'
 #' @examples
 #'     theme_cbep()
 #'    
 #' @export
 
-theme_cbep <- function(base_size=16,
+theme_cbep <- function(base_size=14,
                        base_family=FONT_FAMILY_NAME,
                        ...)  {
   ggthemes::theme_tufte(base_size=base_size, base_family=base_family, ...)
