@@ -1,6 +1,6 @@
 Package: CBEPgraphics
 Type: Package
-Title: Establish Graphic Conventions for CBEP 2020 State of the Bay
+Title: Establish Graphic Conventions for CBEP 2026 State of the Bay
 Version: 1.0.0
 Authors@R: person("Curtis", "Bohlen", email = "curtis.bohlen@maine.edu",
   role = c("aut", "cre"))
