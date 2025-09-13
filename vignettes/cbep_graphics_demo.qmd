@@ -1,0 +1,27 @@
+---
+title: "CBEP Graphics Demo"
+vignette: >
+  %\VignetteIndexEntry{CBEP Graphics Demo}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+---
+
+
+```{r setup, include=FALSE}
+
+```
+
+```{r}
+#| label: setup
+library(CBEPgraphics)
+knitr::opts_chunk$set(echo = TRUE,
+                      fig.align = 'center',
+                      fig.width = 4, fig.height = 3,
+                      collapse = TRUE, comment = "#>",
+                      dev = "cairo_pdf")     # helps graphic fonts
+```
+

@@ -5,15 +5,28 @@ Version: 1.0.0
 Authors@R: person("Curtis", "Bohlen", email = "curtis.bohlen@maine.edu",
   role = c("aut", "cre"))
 Maintainer: Curtis Bohlen <curtis.bohlen@maine.edu>
-Description: Casco Bay Estuary Partnership (CBEP) produces a summary of the 
-    condition of Casco Bay every five years.  This package creates tools
-    that simplify consistent graphic styles for the 2020 "State of the Bay"
-    report.
-License: License: MIT + file LICENSE
+Description: 
+  This package creates tools to simplify preparation of graphically 
+  consistent   technical graphics in R, using the `ggplot2` graphics 
+  library. Version 1.0.0   has been updated to comply with CBEP's 2025 
+  brand guidelines, in preparation   for the 2026 "State of Cacso Bay" 
+  report. Color functions have been extended to include access to color 
+  sequences and gradients that are visually accessible to most readers.
+  A `ggplot2` theme supports production of graphs and figures with a 
+  consistent style and layout.
+License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
 Imports: 
     ggplot2,
     extrafont,
-    ggthemes
+    ggthemes,
+    dplyr,
+    grDevices,
+    methods,
+    colorspace
 RoxygenNote: 7.3.2
+Suggests: 
+    knitr,
+    quarto
+VignetteBuilder: quarto
